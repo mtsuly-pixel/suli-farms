@@ -1,6 +1,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:Cairo,'Noto Sans Arabic',system-ui,sans-serif;background:#0A1218;color:#26343D;line-height:1.5}
+html{color-scheme:only light;background:#F3EEE4}body{font-family:Cairo,'Noto Sans Arabic',system-ui,sans-serif;background:#F3EEE4;color:#26343D;line-height:1.5}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
 .m{color:#4A5A63;font-size:14px}

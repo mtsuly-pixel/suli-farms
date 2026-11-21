@@ -19,21 +19,21 @@ const AREA = { merkaban: { ar: 'ميركبان', ku: 'مێرگەپان', en: 'Me
 const T = {
   ar: { dir: 'rtl', html: 'ar', og: 'ar_IQ', title: 'دليل مزارع السليمانية', managed: 'بإدارة', exp: 'تجربة لازم تعيشها',
     feat: 'مسابح وألعاب أطفال وإطلالة علي الجبال والطبيعة، وخصوصية كاملة لعائلتك', book: 'وإحجز مباشرة بالواتساب', enter: 'ادخل',
-    farms: 'المزارع', pick: 'اختر الشاليه اللي يعجبك واحجز مباشرة', loc: 'الموقع', iqd: 'د.ع / الليلة',
+    farms: 'المزارع', pick: 'اختر الشاليه اللي يعجبك واحجز مباشرة', loc: 'الموقع', iqd: '/ الليلة',
     disc: 'قابل للتخفيض إذا أكثر من ليلتين', wa: 'احجز عبر واتساب', soon: 'الصور والفيديو قريباً', mute: 'كتم الصوت', unmute: 'تشغيل الصوت',
     back: 'رجوع للقائمة', swipe: 'اسحب للأعلى لباقي الصور', map: 'الخريطة', mapSub: 'المزارع على خرائط Google',
     openG: (a) => `افتح ${a} في خرائط Google`, openW: (a) => `افتح ${a} في Waze`, n: (n) => `${n} مزارع`,
     msg: (n) => `السلام عليكم، أريد أستفسر عن ${n}، هل هي متوفرة؟`, fb: 'فيسبوك', ig: 'انستغرام', tt: 'تيك توك' },
   ku: { dir: 'rtl', html: 'ckb', og: 'ckb_IQ', title: 'ڕێبەری باخەکانی سلێمانی', managed: 'بەڕێوەبردنی', exp: 'ئەزموونێک کە پێویستە بیژیت',
     feat: 'مەلەوانگە، یاری منداڵان، دیمەنی شاخ و سروشت، و تایبەتمەندییەکی تەواو بۆ خێزانەکەت', book: 'ڕاستەوخۆ بە واتساپ حەجز بکە', enter: 'بچۆ ژوورەوە',
-    farms: 'باخەکان', pick: 'ئەو باخە هەڵبژێرە کە بەدڵتە و ڕاستەوخۆ حەجز بکە', loc: 'شوێن', iqd: 'دینار / شەو',
+    farms: 'باخەکان', pick: 'ئەو باخە هەڵبژێرە کە بەدڵتە و ڕاستەوخۆ حەجز بکە', loc: 'شوێن', iqd: '/ شەو',
     disc: 'ئەگەر زیاتر لە دوو شەو بێت نرخەکە کەمدەکرێتەوە', wa: 'حەجز لە واتساپ', soon: 'وێنە و ڤیدیۆ بەم زووانە', mute: 'بێدەنگ', unmute: 'دەنگ بکەرەوە',
     back: 'گەڕانەوە بۆ لیست', swipe: 'بەرەو سەرەوە ڕابکێشە بۆ وێنەکانی تر', map: 'نەخشە', mapSub: 'باخەکان لەسەر نەخشەی گووگڵ',
     openG: (a) => `${a} لە نەخشەی گووگڵ بکەرەوە`, openW: (a) => `${a} لە Waze بکەرەوە`, n: (n) => `${n} باخ`,
     msg: (n) => `سڵاو، دەمەوێت بپرسم دەربارەی ${n}، ئایا بەردەستە؟`, fb: 'فەیسبووک', ig: 'ئینستاگرام', tt: 'تیک تۆک' },
   en: { dir: 'ltr', html: 'en', og: 'en_US', title: 'Sulaymaniyah Farms Guide', managed: 'Managed by', exp: 'An experience you have to live',
     feat: "Pools, kids' play areas, mountain and nature views, and complete privacy for your family", book: 'Book directly on WhatsApp', enter: 'Enter',
-    farms: 'Farms', pick: 'Pick the farm you like and book directly', loc: 'Location', iqd: 'IQD / night',
+    farms: 'Farms', pick: 'Pick the farm you like and book directly', loc: 'Location', iqd: '/ night',
     disc: 'Discount available for more than 2 nights', wa: 'Book via WhatsApp', soon: 'Photos and video coming soon', mute: 'Mute', unmute: 'Unmute',
     back: 'Back to the list', swipe: 'Swipe up for more photos', map: 'Map', mapSub: 'Farms on Google Maps',
     openG: (a) => `Open ${a} in Google Maps`, openW: (a) => `Open ${a} in Waze`, n: (n) => `${n} farms`,
@@ -43,7 +43,7 @@ const T = {
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const url = (l, p = '/') => PREFIX[l] + p;
 const abs = (p) => (SITE ? SITE + p : p);
-const money = (n) => Number(n || 0).toLocaleString('en-US');
+const money = (n) => '$' + Number(n || 0).toLocaleString('en-US');
 const fname = (f, l) => f.name?.[l] || f.name?.ar || f.slug;
 const hasPage = (f) => (f.videos?.length || 0) + (f.photos?.length || 0) > 0;
 const owner = (l) => S.owner?.[l] || S.owner?.ar || '';
@@ -87,7 +87,8 @@ function shell({ l, path: p, title, desc, image, body, cls = '' }) {
 ${SITE ? `<meta property="og:url" content="${esc(abs(url(l, p)))}"><link rel="canonical" href="${esc(abs(url(l, p)))}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 ${SITE ? alts : ''}
-<meta name="theme-color" content="#101A20">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F3EEE4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E0A24E' d='M6 3h12l4 6-10 12L2 9z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Noto+Sans+Arabic:wght@400;600;800&family=Cinzel:wght@600;700&display=swap">

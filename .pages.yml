@@ -38,7 +38,7 @@ content:
           values:
             - { value: merkaban, label: ميركبان }
             - { value: sitak, label: سيتك }
-      - { name: price, label: "السعر لليلة (دينار)", type: number }
+      - { name: price, label: "السعر لليلة (دولار)", type: number }
       - { name: videos, label: الفيديوهات, type: image, list: true, options: { media: videos } }
       - { name: card_video, label: "فيديو البطاقة القصير", type: image, options: { media: videos } }
       - { name: poster, label: "صورة الغلاف", type: image, options: { media: photos } }
