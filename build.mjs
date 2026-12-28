@@ -6,6 +6,7 @@ const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const S = read('content/settings.json');
 const SITE = (process.env.SITE_URL || S.site_url || '').replace(/\/+$/, '');
 const V = Date.now().toString(36);
+const SHOW_PRICES = false; // true shows the prices and the discount line again
 
 const farms = fs.readdirSync('content/farms').filter((f) => f.endsWith('.json'))
   .map((f) => ({ ...read(`content/farms/${f}`), file: f.slice(0, -5) }))
@@ -128,8 +129,8 @@ function card(f, l) {
 <div class="cbody">
 <div class="row"><h3>${esc(fname(f, l))}</h3>${f.vip ? `<span class="vip">${ICON.star}VIP</span>` : ''}</div>
 ${a ? `<p class="loc">${g ? `<a href="${esc(g)}" target="_blank" rel="noopener">` : ''}📍 ${t.loc}: ${esc(a)}${g ? '</a>' : ''}</p>` : ''}
-<div class="foot"><div class="price"><strong>${money(f.price)} ${t.iqd}</strong><span>${t.disc}</span></div>
-<a class="wabtn" href="${esc(waLink(f, l))}" target="_blank" rel="noopener">${t.wa}</a></div>
+<div class="foot">${SHOW_PRICES ? `<div class="price"><strong>${money(f.price)} ${t.iqd}</strong><span>${t.disc}</span></div>` : ''}
+<a class="wabtn"${SHOW_PRICES ? '' : ' style="flex:1;justify-content:center;text-align:center"'} href="${esc(waLink(f, l))}" target="_blank" rel="noopener">${t.wa}</a></div>
 </div></article>`;
 }
 
@@ -178,7 +179,7 @@ ${g ? `<a class="b dark" href="${esc(g)}" target="_blank" rel="noopener">${t.ope
       ...(f.photos || []).map((p) => `<section class="slide"><img src="${esc(p)}" alt="" loading="lazy" decoding="async"></section>`)];
     const hasVideo = (f.videos || []).length > 0;
     put(url(l, `/farm/${f.slug}/`), shell({
-      l, path: `/farm/${f.slug}/`, title: `${fname(f, l)} — ${money(f.price)} ${t.iqd}`, desc: `${AREA[f.area]?.[l] || ''} · ${t.exp}`,
+      l, path: `/farm/${f.slug}/`, title: `${fname(f, l)} — ${SHOW_PRICES ? `${money(f.price)} ${t.iqd}` : t.title}`, desc: `${AREA[f.area]?.[l] || ''} · ${t.exp}`,
       image: f.og_image || f.photos?.[0] || f.poster, cls: 'farmp',
       body: `<div class="app fp" data-count="${media.length}" data-unmute="${esc(t.unmute)}" data-mute="${esc(t.mute)}">
 <a class="circ back" href="${url(l, '/farms/')}" aria-label="${t.back}">${ICON.back}</a>
@@ -186,7 +187,7 @@ ${hasVideo ? `<button class="circ mute" type="button" aria-label="${t.unmute}" a
 <span class="count" aria-live="polite">1 / ${media.length}</span>
 <div class="feed">${media.join('')}</div>
 <p class="hint">${t.swipe}</p>
-<footer class="info"><div><h1>${esc(fname(f, l))}${f.vip ? `<span class="vip">${ICON.star}VIP</span>` : ''}</h1><p>${money(f.price)} ${t.iqd}</p></div>
+<footer class="info"><div><h1>${esc(fname(f, l))}${f.vip ? `<span class="vip">${ICON.star}VIP</span>` : ''}</h1>${SHOW_PRICES ? `<p>${money(f.price)} ${t.iqd}</p>` : ''}</div>
 <a class="wabtn big" href="${esc(waLink(f, l))}" target="_blank" rel="noopener">${ICON.wa}<span>${t.wa}</span></a></footer></div>`,
     }));
   }
